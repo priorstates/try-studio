@@ -2,8 +2,8 @@
 // your computer. Design: palmtop docs/studio/ideas/try-in-a-sandbox.md (this folder is the public template repo).
 {
   "name": "PriorStates Studio",
-  // The same image as `studio-sandbox` (palmtop sandbox/image). To build it in the Codespace instead of downloading,
-  // replace "image" with: "build": { "dockerfile": "Dockerfile" } and copy sandbox/image/* next to this file.
+  // The image this repo's workflow builds from image/ (the same one `studio-sandbox` runs). To build it in the
+  // Codespace instead of downloading, replace "image" with: "build": { "dockerfile": "../image/Dockerfile", "context": "../image" }
   "image": "ghcr.io/priorstates/studio:latest",
   // run Studio's own start (the window on a desktop, and its page) rather than an idle container
   "overrideCommand": false,

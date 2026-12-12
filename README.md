@@ -32,6 +32,13 @@ runs Studio well. Stop the Codespace when you're done; delete it to remove every
 If you open the Codespace in VS Code on your computer, VS Code forwards Studio's page to your computer, and it opens
 at http://127.0.0.1:18898/desk/ in your own browser, without the desktop around it.
 
+## What's in this repo
+
+- `.devcontainer/`: the Codespace's setup.
+- `image/`: how the container is made: the released PriorStates Studio for Linux, git, Python, Node with the
+  Claude Code and Codex command-line tools, and a desktop shown in your browser. The workflow in `.github/` builds it
+  into `ghcr.io/priorstates/studio`.
+
 ## Keep using Studio
 
 When you want Studio on your own computer, [download it](https://priorstates.com/hub.html). To keep it in a sandbox
