@@ -1,5 +1,5 @@
 # PriorStates Studio in a container: the released Linux package, nothing else of the person's.
-# Design: docs/studio/ideas/try-in-a-sandbox.md. Built by sandbox/studio-sandbox build, and by the Codespaces template.
+# Built by the studio-sandbox command (build) and by this repo's workflow, which publishes ghcr.io/priorstates/studio.
 #
 #   docker build -t priorstates/studio sandbox/image
 #   docker build --build-arg STUDIO_VERSION=0.5.117 --build-arg AGENTS="" -t priorstates/studio sandbox/image

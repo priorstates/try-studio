@@ -1,5 +1,5 @@
 // PriorStates Studio in a GitHub Codespace: the real Studio, on a machine under your own GitHub account, nothing on
-// your computer. Design: palmtop docs/studio/ideas/try-in-a-sandbox.md (this folder is the public template repo).
+// your computer.
 {
   "name": "PriorStates Studio",
   // The image this repo's workflow builds from image/ (the same one `studio-sandbox` runs). To build it in the
