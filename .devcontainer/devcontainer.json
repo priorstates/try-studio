@@ -1,0 +1,25 @@
+// PriorStates Studio in a GitHub Codespace: the real Studio, on a machine under your own GitHub account, nothing on
+// your computer. Design: palmtop docs/studio/ideas/try-in-a-sandbox.md (this folder is the public template repo).
+{
+  "name": "PriorStates Studio",
+  // The same image as `studio-sandbox` (palmtop sandbox/image). To build it in the Codespace instead of downloading,
+  // replace "image" with: "build": { "dockerfile": "Dockerfile" } and copy sandbox/image/* next to this file.
+  "image": "ghcr.io/priorstates/studio:latest",
+  // run Studio's own start (the window on a desktop, and its page) rather than an idle container
+  "overrideCommand": false,
+  "containerEnv": { "STUDIO_MODE": "both", "STUDIO_SCREEN": "1600x1000" },
+  "remoteUser": "studio",
+  "runArgs": ["--shm-size=512m", "--init"],
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+  "forwardPorts": [6080, 18898],
+  "portsAttributes": {
+    "6080": { "label": "Studio (window)", "onAutoForward": "openBrowser" },
+    // Studio's page takes only a browser on its own computer: it opens from VS Code on your desktop
+    // (http://127.0.0.1:18898/desk/), not from a github.dev address. In the browser, use the window (6080).
+    "18898": { "label": "Studio page (VS Code desktop only)", "onAutoForward": "silent" }
+  },
+  "postAttachCommand": "cat /usr/local/share/studio-sandbox/welcome.md | sed -n '1,4p'; echo; echo 'Studio opens in a new browser tab (port 6080). If not: Ports tab → Studio (window) → Open in Browser, then add /vnc.html?autoconnect=1&resize=scale'",
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] }
+  }
+}
