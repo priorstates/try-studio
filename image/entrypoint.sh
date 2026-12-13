@@ -30,7 +30,12 @@ fi
 # Studio's page takes only the browser on its own computer (127.0.0.1, by Host and Origin). The forwarder makes the
 # published port's visitors arrive from the container's loopback, under the same user; the port is published to the
 # computer's 127.0.0.1 only, so it is still only the person at that computer.
-socat TCP-LISTEN:18898,fork,reuseaddr,bind=0.0.0.0 TCP:127.0.0.1:8898 >"$LOGS/forward.log" 2>&1 &
+# Not in a Codespace: a browser there reaches ports through GitHub's own address (…app.github.dev), which Studio's
+# page refuses, and Studio's apps live on <app>.localhost addresses that would point at the person's own computer.
+# There Studio is used through its window (6080); VS Code on a desktop can forward 8898 itself.
+if [ -z "${CODESPACE_NAME:-}" ]; then
+  socat TCP-LISTEN:18898,fork,reuseaddr,bind=0.0.0.0 TCP:127.0.0.1:8898 >"$LOGS/forward.log" 2>&1 &
+fi
 
 stop() { kill $(jobs -p) 2>/dev/null || true; wait || true; exit 0; }
 trap stop TERM INT

@@ -12,14 +12,18 @@
   "remoteUser": "studio",
   "runArgs": ["--shm-size=512m", "--init"],
   "hostRequirements": { "cpus": 2, "memory": "8gb" },
-  "forwardPorts": [6080, 18898],
+  "forwardPorts": [6080],
   "portsAttributes": {
-    "6080": { "label": "Studio (window)", "onAutoForward": "openBrowser" },
-    // Studio's page takes only a browser on its own computer: it opens from VS Code on your desktop
-    // (http://127.0.0.1:18898/desk/), not from a github.dev address. In the browser, use the window (6080).
-    "18898": { "label": "Studio page (VS Code desktop only)", "onAutoForward": "silent" }
+    "6080": { "label": "Studio", "onAutoForward": "openBrowser" },
+    // Studio's page takes only a browser on its own computer, and its apps open on <app>.localhost addresses: through
+    // a github.dev address it loads without its settings and apps. In the browser, Studio is the window above (6080).
+    // VS Code on a desktop can forward 8898 by hand and open http://localhost:8898/desk/.
+    "8898": { "label": "Studio page (VS Code desktop only)", "onAutoForward": "ignore" },
+    "8897": { "onAutoForward": "ignore" },
+    "8899": { "onAutoForward": "ignore" },
+    "5900": { "onAutoForward": "ignore" }
   },
-  "postAttachCommand": "cat /usr/local/share/studio-sandbox/welcome.md | sed -n '1,4p'; echo; echo 'Studio opens in a new browser tab (port 6080). If not: Ports tab → Studio (window) → Open in Browser, then add /vnc.html?autoconnect=1&resize=scale'",
+  "postAttachCommand": "cat /usr/local/share/studio-sandbox/welcome.md | sed -n '1,4p'; echo; echo 'Studio opens in a new browser tab (port 6080). If not: Ports tab → Studio → Open in Browser, then add /vnc.html?autoconnect=1&resize=scale'",
   "customizations": {
     "codespaces": { "openFiles": ["README.md"] }
   }

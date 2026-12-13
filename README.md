@@ -6,8 +6,8 @@ This runs the real PriorStates Studio on a GitHub Codespace: a machine under you
 installed on your computer, and Studio can't see your files, passwords or other projects.
 
 1. Click **Open in GitHub Codespaces** above, then **Create codespace**. It takes a few minutes the first time.
-2. Studio's window opens in a new browser tab. If it doesn't, open the **Ports** tab, find **Studio (window)** and
-   click the globe icon.
+2. Studio's window opens in a new browser tab. If it doesn't, open the **Ports** tab, find **Studio** (port 6080) and
+   click the globe icon. Use this window, not other ports: Studio only works fully there.
 3. Ask Studio's AI for something, for example "a page that tracks my reading list". The free starter AI works right
    away.
 
@@ -29,8 +29,9 @@ runs Studio well. Stop the Codespace when you're done; delete it to remove every
 
 ## Open it from VS Code on your desktop
 
-If you open the Codespace in VS Code on your computer, VS Code forwards Studio's page to your computer, and it opens
-at http://127.0.0.1:18898/desk/ in your own browser, without the desktop around it.
+If you open the Codespace in VS Code on your computer, you can also use Studio's page in your own browser: in the
+**Ports** tab, click **Forward a Port**, type `8898`, then open http://localhost:8898/desk/. This works only from VS
+Code on your desktop, not from a github.dev address in the browser.
 
 ## What's in this repo
 
