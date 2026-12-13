@@ -61,6 +61,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends fonts-noto-core
 COPY openbox-rc.xml /etc/xdg/openbox/rc.xml
 COPY entrypoint.sh /usr/local/bin/studio-sandbox-entry
 COPY welcome.md /usr/local/share/studio-sandbox/welcome.md
+# the desktop's address opens Studio's window straight away (Codespaces opens the port's root), not a file list
+RUN printf '%s\n' '<!doctype html><meta charset="utf-8"><title>PriorStates Studio</title>' \
+      '<meta http-equiv="refresh" content="0; url=vnc.html?autoconnect=1&amp;resize=scale&amp;reconnect=1">' \
+      '<a href="vnc.html?autoconnect=1&amp;resize=scale&amp;reconnect=1">Open Studio</a>' > /usr/share/novnc/index.html
 RUN chmod 0755 /usr/local/bin/studio-sandbox-entry
 
 LABEL org.opencontainers.image.source="https://github.com/priorstates/try-studio" \

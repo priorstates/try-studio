@@ -23,7 +23,7 @@
     "8899": { "onAutoForward": "ignore" },
     "5900": { "onAutoForward": "ignore" }
   },
-  "postAttachCommand": "cat /usr/local/share/studio-sandbox/welcome.md | sed -n '1,4p'; echo; echo 'Studio opens in a new browser tab (port 6080). If not: Ports tab → Studio → Open in Browser, then add /vnc.html?autoconnect=1&resize=scale'",
+  "postAttachCommand": "cat /usr/local/share/studio-sandbox/welcome.md | sed -n '1,4p'; echo; echo 'Studio opens in a new browser tab (port 6080). If not: Ports tab → Studio → Open in Browser'",
   "customizations": {
     "codespaces": { "openFiles": ["README.md"] }
   }
