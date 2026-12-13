@@ -5,7 +5,7 @@
 This runs the real PriorStates Studio on a GitHub Codespace: a machine under your own GitHub account. Nothing is
 installed on your computer, and Studio can't see your files, passwords or other projects.
 
-1. Click **Open in GitHub Codespaces** above, then **Create codespace**. It takes about a minute.
+1. Click **Open in GitHub Codespaces** above, then **Create codespace**. It takes a few minutes the first time.
 2. Studio's window opens in a new browser tab. If it doesn't, open the **Ports** tab, find **Studio (window)** and
    click the globe icon.
 3. Ask Studio's AI for something, for example "a page that tracks my reading list". The free starter AI works right

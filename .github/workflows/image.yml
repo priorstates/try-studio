@@ -50,6 +50,6 @@ jobs:
       - name: Check it starts
         if: steps.have.outputs.skip != '1'
         run: |
-          docker run -d --name s -p 127.0.0.1:18898:18898 "ghcr.io/priorstates/studio:${{ steps.v.outputs.version }}"
+          docker run -d --name studio-check -p 127.0.0.1:18898:18898 "ghcr.io/priorstates/studio:${{ steps.v.outputs.version }}"
           for i in $(seq 120); do curl -fs -o /dev/null http://127.0.0.1:18898/desk/ && { echo "Studio answers"; exit 0; }; sleep 1; done
-          docker logs s; exit 1
+          docker logs studio-check; exit 1

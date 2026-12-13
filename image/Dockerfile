@@ -52,8 +52,10 @@ RUN set -eu; \
     echo 'studio ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/studio; chmod 0440 /etc/sudoers.d/studio; \
     mkdir -p /work && chown studio:studio /work
 
-# Symbols Studio's menus use, which DejaVu and Noto Color Emoji don't have (a window in the container draws with these).
+# Symbols Studio's menus use, which DejaVu and Noto Color Emoji don't have (a window in the container draws with these),
+# and the libraries the headless Chrome Studio downloads needs to start (the AI looks at what it built with it).
 RUN apt-get update && apt-get install -y --no-install-recommends fonts-noto-core fonts-symbola \
+      libnss3 libnspr4 libasound2t64 \
     && rm -rf /var/lib/apt/lists/*
 
 COPY openbox-rc.xml /etc/xdg/openbox/rc.xml

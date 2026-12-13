@@ -2,9 +2,10 @@
 // your computer.
 {
   "name": "PriorStates Studio",
-  // The image this repo's workflow builds from image/ (the same one `studio-sandbox` runs). To build it in the
-  // Codespace instead of downloading, replace "image" with: "build": { "dockerfile": "../image/Dockerfile", "context": "../image" }
-  "image": "ghcr.io/priorstates/studio:latest",
+  // Built from image/ in this repo (the same image `studio-sandbox` runs and the workflow publishes as
+  // ghcr.io/priorstates/studio). To start faster from the published image, replace "build" with
+  // "image": "ghcr.io/priorstates/studio:latest".
+  "build": { "dockerfile": "../image/Dockerfile", "context": "../image" },
   // run Studio's own start (the window on a desktop, and its page) rather than an idle container
   "overrideCommand": false,
   "containerEnv": { "STUDIO_MODE": "both", "STUDIO_SCREEN": "1600x1000" },
